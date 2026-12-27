@@ -1,23 +1,36 @@
 <div align="center">
 
-<img
-  src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0f766e,50:2563eb,100:7c3aed&text=Sistema%20de%20Gestion%20Bibliotecaria&fontColor=ffffff&fontSize=38&fontAlignY=38&desc=Angular%20%2B%20NestJS%20%2B%20PostgreSQL&descSize=18&descAlignY=58"
-  alt="Banner Sistema de Gestion Bibliotecaria"
-  width="100%"
-/>
+## BIBLIOTECA · SGBU
+
+### Gestión bibliotecaria construida con microservicios
 
 <p>
-  Plataforma web para administrar usuarios, libros y prestamos mediante una arquitectura moderna basada en frontend Angular y microservicios NestJS.
+  <img src="https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular 21">
+  <img src="https://img.shields.io/badge/NestJS-11-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS 11">
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Frontend-Angular-red?style=for-the-badge&logo=angular" alt="Angular">
-  <img src="https://img.shields.io/badge/Backend-NestJS-ea2845?style=for-the-badge&logo=nestjs" alt="NestJS">
-  <img src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge&logo=postgresql" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Language-TypeScript-3178c6?style=for-the-badge&logo=typescript" alt="TypeScript">
+  Aplicación web para administrar usuarios, catálogo y préstamos desde una interfaz Angular conectada a servicios NestJS independientes.
 </p>
 
 </div>
+
+> **Arquitectura:** Angular · REST API · NestJS · PostgreSQL
+
+| Módulo | Puerto | Función |
+| :-- | :--: | :-- |
+| Frontend | `4200` | Interfaz de usuario y dashboard |
+| Usuarios | `3000` | Registro, acceso y consultas |
+| Libros | `3002` | Catálogo y disponibilidad |
+| Préstamos | `3003` | Control e historial de préstamos |
+
+### Navegación rápida
+
+`Descripción` · `Arquitectura` · `Microservicios` · `Instalación` · `Ejecución` · `API` · `Flujo de préstamo`
+
+---
 
 Sistema web para la administracion de una biblioteca, desarrollado como una arquitectura separada entre frontend y backend. El frontend esta construido con Angular y el backend esta dividido en tres microservicios NestJS independientes: usuarios, libros y prestamos.
 
@@ -34,6 +47,23 @@ Este proyecto permite gestionar las operaciones principales de una biblioteca:
 
 ## Arquitectura
 
+```mermaid
+flowchart TB
+  FE["Frontend Angular<br/>:4200"]
+  US["Usuarios<br/>NestJS :3000"]
+  LB["Libros<br/>NestJS :3002"]
+  PR["Préstamos<br/>NestJS :3003"]
+  FE -->|REST| US
+  FE -->|REST| LB
+  FE -->|REST| PR
+  PR -->|valida usuario| US
+  PR -->|verifica libro| LB
+```
+
+<details>
+<summary><strong>Ver estructura de directorios</strong></summary>
+
+
 ```text
 SISTEMA-DE-BIBLIOTECA---ACTIVIDAD-6---DAW
 |
@@ -44,6 +74,8 @@ SISTEMA-DE-BIBLIOTECA---ACTIVIDAD-6---DAW
     |-- libros/               Microservicio de libros
     |-- prestamos/            Microservicio de prestamos
 ```
+
+</details>
 
 ## Tecnologias
 
@@ -227,13 +259,13 @@ MICROSERVICIO-BIBLIOTECA-LIBROS
 MICROSERVICIO-BIBLIOTECA-PRESTAMOS
 ```
 
-Configuracion actual usada por los microservicios:
+Configuración que deben definir los microservicios:
 
 ```text
 Host: localhost
 Puerto: 5432
 Usuario: postgres
-Password: walther20
+Password: [configurar localmente]
 ```
 
 > Nota: para un entorno real se recomienda mover estas credenciales a variables de entorno.
