@@ -1,0 +1,520 @@
+<!-- Layout privado del sistema: sidebar, encabezado, buscador, alertas y paginas hijas. -->
+<div class="dashboard-layout workspace-shell min-h-screen bg-slate-50" [class.sidebar-compact]="menuLateralCompacto">
+
+  <!-- Fondo oscuro para el menú móvil -->
+
+  @if (menuMovilAbierto) {
+  <button type="button" aria-label="Cerrar menú" (click)="cerrarMenuMovil()"
+    class="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden"></button>
+  }
+
+  <!-- Sidebar -->
+
+  <!-- Sidebar principal con navegacion entre modulos. -->
+  <aside class="fixed inset-y-0 left-0 z-50 flex flex-col
+           border-r border-white/10 bg-slate-950 text-white
+           shadow-2xl transition-all duration-300
+           lg:translate-x-0" [class.w-72]="!menuLateralCompacto" [class.w-20]="menuLateralCompacto"
+           [class.-translate-x-full]="!menuMovilAbierto" [class.translate-x-0]="menuMovilAbierto">
+
+    <!-- Logo -->
+
+    <div class="flex h-20 items-center border-b border-white/10 px-6" [class.justify-center]="menuLateralCompacto">
+
+      <div class="flex h-11 w-11 items-center justify-center
+               rounded-xl bg-emerald-500
+               shadow-lg shadow-emerald-500/20">
+        <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+        </svg>
+      </div>
+
+      <div class="ml-3 menu-text">
+        <h1 class="text-lg font-bold tracking-tight">
+          SGBU
+        </h1>
+
+        <p class="text-xs text-slate-400">
+          Biblioteca Universitaria
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Navegación -->
+
+    <!-- Navegacion: usa routerLinkActive para marcar la seccion actual. -->
+    <nav class="flex-1 space-y-2 overflow-y-auto px-4 py-6">
+
+      <p class="menu-text mb-3 px-3 text-[11px] font-semibold uppercase
+               tracking-[0.18em] text-slate-500">
+        Menú principal
+      </p>
+
+      <!-- Dashboard -->
+
+      <a routerLink="/dashboard/inicio" (click)="cerrarMenuMovil()"
+        routerLinkActive="bg-emerald-500 text-white shadow-lg shadow-emerald-950/20"
+        [routerLinkActiveOptions]="{ exact: true }" class="group flex w-full items-center gap-3 rounded-xl
+         px-4 py-3 text-left text-sm font-medium
+         text-slate-300 transition hover:bg-white/10 hover:text-white" [class.justify-center]="menuLateralCompacto" title="Dashboard"
+         >
+        <svg class="h-5 w-5 text-slate-400 transition
+           group-hover:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+        </svg>
+
+        <span class="menu-text">Dashboard</span>
+      </a>
+
+      <!-- Libros -->
+
+      <a routerLink="/dashboard/libros" routerLinkActive="bg-emerald-500 text-white shadow-lg shadow-emerald-950/20"
+        (click)="cerrarMenuMovil()" class="group flex items-center gap-3 rounded-xl
+               px-4 py-3 text-sm font-medium
+               text-slate-300 transition hover:bg-white/10 hover:text-white" [class.justify-center]="menuLateralCompacto" title="Gestión de libros">
+        <svg class="h-5 w-5 text-slate-400 transition group-hover:text-emerald-400" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+        </svg>
+
+        <span class="menu-text">Gestión de libros</span>
+      </a>
+
+      <!-- Usuarios -->
+
+      <a routerLink="/dashboard/usuarios" routerLinkActive="bg-emerald-500 text-white shadow-lg shadow-emerald-950/20"
+        (click)="cerrarMenuMovil()" class="group flex items-center gap-3 rounded-xl
+               px-4 py-3 text-sm font-medium
+               text-slate-300 transition hover:bg-white/10 hover:text-white" [class.justify-center]="menuLateralCompacto" title="Gestión de usuarios">
+        <svg class="h-5 w-5 text-slate-400 transition group-hover:text-emerald-400" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+
+          <circle cx="9" cy="7" r="4"></circle>
+
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87" />
+
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+
+        <span class="menu-text">Gestión de usuarios</span>
+      </a>
+
+      <!-- Préstamos -->
+
+      <a routerLink="/dashboard/prestamos" routerLinkActive="bg-emerald-500 text-white shadow-lg shadow-emerald-950/20"
+        (click)="cerrarMenuMovil()" class="group flex items-center gap-3 rounded-xl
+               px-4 py-3 text-sm font-medium
+               text-slate-300 transition hover:bg-white/10 hover:text-white" [class.justify-center]="menuLateralCompacto" title="Gestión de préstamos">
+        <svg class="h-5 w-5 text-slate-400 transition group-hover:text-emerald-400" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" d="M8 6h13"></path>
+          <path stroke-linecap="round" d="M8 12h13"></path>
+          <path stroke-linecap="round" d="M8 18h13"></path>
+          <path stroke-linecap="round" d="M3 6h.01"></path>
+          <path stroke-linecap="round" d="M3 12h.01"></path>
+          <path stroke-linecap="round" d="M3 18h.01"></path>
+        </svg>
+
+        <span class="menu-text">Gestión de préstamos</span>
+      </a>
+
+
+
+    </nav>
+
+    <!-- Perfil del sidebar -->
+
+    <!-- Perfil del sidebar: muestra datos de la sesion local y accion de cierre. -->
+    <div class="border-t border-white/10 p-4">
+
+      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3" [class.justify-center]="menuLateralCompacto">
+
+        <div class="profile-avatar flex h-10 w-10 shrink-0 items-center
+                 justify-center rounded-full bg-emerald-500
+                 text-sm font-bold text-white">
+          {{ obtenerIniciales() }}
+        </div>
+
+        <div class="menu-text min-w-0 flex-1">
+
+          <p class="truncate text-sm font-semibold text-white">
+            {{ obtenerNombreCompleto() }}
+          </p>
+
+          <p class="truncate text-xs text-slate-400">
+            {{ usuario?.correo }}
+          </p>
+
+        </div>
+
+        <button type="button" title="Cerrar sesión" (click)="abrirModalCerrarSesion()" class="rounded-lg p-2 text-slate-400 cursor-pointer transition
+                 hover:bg-red-500/10 hover:text-red-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 17l5-5-5-5" />
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3" />
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 19V5a2 2 0 0 0-2-2h-6" />
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- Contenido derecho -->
+
+  <!-- Contenido derecho: encabezado fijo y outlet para paginas internas. -->
+  <div class="dashboard-content lg:pl-72">
+
+    <!-- Encabezado superior permanente -->
+
+    <header class="sticky top-0 z-30 flex h-20 items-center
+             border-b border-slate-200/30 bg-white/90
+             px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+
+      <button type="button" aria-label="Abrir menú" (click)="alternarMenuMovil()" class="mr-4 rounded-xl border border-slate-200
+               p-2.5 text-slate-600 transition
+               hover:bg-slate-100 lg:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <button type="button" (click)="alternarMenuLateral()"
+        [attr.aria-label]="menuLateralCompacto ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+        [attr.title]="menuLateralCompacto ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+        class="mr-4 hidden rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-100 lg:inline-flex">
+        <svg class="h-5 w-5 transition-transform duration-300" [class.rotate-180]="menuLateralCompacto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="flex-1">
+
+        <h2 class="text-lg font-bold text-slate-900 sm:text-xl">
+          Panel de administración
+        </h2>
+
+        <p class="hidden text-sm text-slate-500 sm:block">
+          Gestiona y supervisa las operaciones de la biblioteca.
+        </p>
+
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+
+        <!-- Buscador superior -->
+
+        <!-- Buscador superior: filtra modulos, libros, usuarios y prestamos cargados. -->
+        <div class="relative hidden md:block">
+
+          <svg class="pointer-events-none absolute left-4 top-1/2
+                   h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+          </svg>
+
+          <input type="search"
+            [(ngModel)]="textoBusquedaGeneral"
+            (input)="buscarEnSistema()"
+            (focus)="buscadorActivo = true"
+            (keydown.enter)="buscarConEnter()"
+            placeholder="Buscar en el sistema..." class="w-64 rounded-xl border border-slate-200
+                   bg-slate-50 py-2.5 pl-11 pr-4 text-sm
+                   text-slate-700 outline-none transition
+                   placeholder:text-slate-400
+                   focus:border-emerald-500 focus:bg-white
+                   focus:ring-4 focus:ring-emerald-500/10" />
+
+          @if (buscadorActivo && textoBusquedaGeneral.trim()) {
+          <div class="absolute right-0 top-12 z-50 w-96 overflow-hidden
+                   rounded-2xl border border-slate-200 bg-white
+                   shadow-xl shadow-slate-900/10">
+            @if (resultadosBusqueda.length > 0) {
+            <div class="max-h-80 overflow-y-auto py-2">
+              @for (resultado of resultadosBusqueda; track resultado.tipo + resultado.titulo) {
+              <button type="button" (click)="navegarResultado(resultado)"
+                class="flex w-full items-start gap-3 px-4 py-3 text-left
+                       transition hover:bg-slate-50">
+                <span class="mt-0.5 rounded-full bg-emerald-50
+                         px-2.5 py-1 text-[11px] font-semibold
+                         text-emerald-700">
+                  {{ resultado.tipo }}
+                </span>
+
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-semibold
+                           text-slate-900">
+                    {{ resultado.titulo }}
+                  </span>
+
+                  <span class="mt-1 block truncate text-xs text-slate-500">
+                    {{ resultado.descripcion }}
+                  </span>
+                </span>
+              </button>
+              }
+            </div>
+            } @else {
+            <div class="px-4 py-5 text-sm text-slate-500">
+              No se encontraron resultados.
+            </div>
+            }
+          </div>
+          }
+
+        </div>
+
+        <button type="button" (click)="alternarTema()" [attr.aria-label]="modoOscuro ? 'Activar modo claro' : 'Activar modo oscuro'"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border
+                 border-slate-200 bg-white text-slate-500 transition
+                 hover:border-emerald-200 hover:bg-emerald-50
+                 hover:text-emerald-600">
+          @if (modoOscuro) {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          } @else {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          }
+        </button>
+
+        <!-- Notificaciones -->
+
+        <!-- Notificaciones generadas desde disponibilidad, prestamos vencidos y errores de servicio. -->
+        <div class="relative">
+        <button type="button" (click)="alternarNotificaciones()" class="relative rounded-xl border border-slate-200
+                 bg-white p-2.5 text-slate-500 transition
+                 hover:border-emerald-200 hover:bg-emerald-50
+                 hover:text-emerald-600">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18
+                 c0-2-3-2-3-9" />
+
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+
+          @if (notificaciones.length > 0) {
+          <span class="absolute -right-1 -top-1 flex h-5 min-w-5
+                   items-center justify-center rounded-full bg-red-500
+                   px-1 text-[10px] font-bold text-white
+                   ring-2 ring-white">
+            {{ notificaciones.length }}
+          </span>
+          }
+        </button>
+
+        @if (panelNotificacionesAbierto) {
+        <div class="absolute right-0 top-12 z-50 w-96 overflow-hidden
+                 rounded-2xl border border-slate-200 bg-white
+                 shadow-xl shadow-slate-900/10">
+          <div class="border-b border-slate-100 px-4 py-3">
+            <p class="text-sm font-bold text-slate-900">
+              Notificaciones
+            </p>
+
+            <p class="mt-1 text-xs text-slate-500">
+              Alertas generadas con los datos actuales.
+            </p>
+          </div>
+
+          @if (notificaciones.length > 0) {
+          <div class="max-h-80 overflow-y-auto py-2">
+            @for (notificacion of notificaciones; track notificacion.titulo + notificacion.detalle) {
+            <button type="button" (click)="abrirNotificacion(notificacion)"
+              class="flex w-full gap-3 px-4 py-3 text-left
+                     transition hover:bg-slate-50">
+              <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                [class.bg-red-500]="notificacion.tipo === 'error'"
+                [class.bg-orange-500]="notificacion.tipo === 'alerta'"
+                [class.bg-emerald-500]="notificacion.tipo === 'info'"></span>
+
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold text-slate-900">
+                  {{ notificacion.titulo }}
+                </span>
+
+                <span class="mt-1 block text-xs leading-5 text-slate-500">
+                  {{ notificacion.detalle }}
+                </span>
+              </span>
+            </button>
+            }
+          </div>
+          } @else {
+          <div class="px-4 py-5 text-sm text-slate-500">
+            No hay notificaciones pendientes.
+          </div>
+          }
+        </div>
+        }
+        </div>
+
+        <!-- Perfil superior -->
+
+        <!-- Perfil superior visible en pantallas medianas o mayores. -->
+        <div class="hidden items-center gap-3 sm:flex">
+
+          <div class="text-right">
+
+            <p class="text-sm font-semibold text-slate-800">
+              {{ obtenerNombreCompleto() }}
+            </p>
+
+            <p class="text-xs text-slate-500">
+              Administrador
+            </p>
+
+          </div>
+
+          <div class="flex h-10 w-10 items-center justify-center
+                   rounded-xl bg-gradient-to-br
+                   from-emerald-500 to-teal-600
+                   text-sm font-bold text-white
+                   shadow-lg shadow-emerald-500/20">
+            {{ obtenerIniciales() }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Las páginas hijas se mostrarán aquí -->
+
+    <!-- Banner de alerta principal: muestra la primera notificacion disponible. -->
+    @if (bannerVisible && notificaciones.length > 0) {
+    <section class="px-4 pt-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 rounded-2xl border
+               border-emerald-200 bg-emerald-50 px-5 py-4
+               text-emerald-900 shadow-sm
+               sm:flex-row sm:items-center sm:justify-between">
+        <button type="button" (click)="abrirNotificacion(notificaciones[0])"
+          class="text-left">
+          <p class="text-sm font-bold">
+            {{ notificaciones[0].titulo }}
+          </p>
+
+          <p class="mt-1 text-sm text-emerald-800">
+            {{ notificaciones[0].detalle }}
+          </p>
+        </button>
+
+        <button type="button" (click)="cerrarBanner()"
+          class="cursor-pointer w-fit rounded-xl border border-emerald-200
+                 bg-white/70 px-3 py-2 text-xs font-semibold
+                 text-emerald-700 transition hover:bg-white">
+          Cerrar
+        </button>
+      </div>
+    </section>
+    }
+
+    <main>
+      <!-- Las paginas hijas del dashboard se muestran aqui. -->
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+  @if (modalCerrarSesionAbierto) {
+  <!-- Modal de confirmacion antes de cerrar sesion. -->
+  <div class="fixed inset-0 z-[120] flex items-center justify-center
+           bg-slate-950/60 px-4 py-8 backdrop-blur-sm">
+
+    <button type="button" aria-label="Cancelar cierre de sesion"
+      (click)="cancelarCerrarSesion()"
+      class="absolute inset-0 cursor-default"></button>
+
+    <section class="relative z-10 w-full max-w-md overflow-hidden
+             rounded-3xl bg-white shadow-2xl shadow-green-500/20">
+
+      <div class="bg-gradient-to-br from-slate-950
+               via-slate-900 to-emerald-950 px-6 py-6 text-white">
+        <div class="flex items-start gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center
+                   rounded-2xl bg-red-500/15 text-red-200
+                   ring-1 ring-red-300/20">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M10 17l5-5-5-5" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 12H3" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 19V5a2 2 0 0 0-2-2h-6" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-emerald-100">
+              Confirmacion requerida
+            </p>
+
+            <h2 class="mt-1 text-xl font-bold tracking-tight">
+              Cerrar sesion
+            </h2>
+
+            <p class="mt-2 text-sm leading-6 text-slate-300">
+              Estas a punto de salir del sistema de biblioteca.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-6">
+        <p class="text-sm leading-6 text-slate-600">
+          Si confirmas, se cerrara tu sesion actual y volveras a la
+          pantalla de inicio de sesion.
+        </p>
+
+        <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <button type="button" (click)="cancelarCerrarSesion()"
+            class="cursor-pointer rounded-xl border border-slate-200 px-5 py-3
+                   text-sm font-semibold text-slate-600 transition
+                   hover:bg-slate-100">
+            Cancelar
+          </button>
+
+          <button type="button" (click)="confirmarCerrarSesion()"
+            class="cursor-pointer inline-flex items-center justify-center gap-2
+                   rounded-xl bg-red-500 px-5 py-3
+                   text-sm font-semibold text-white transition
+                   hover:bg-red-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M10 17l5-5-5-5" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 12H3" />
+            </svg>
+
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  }
+
+</div>

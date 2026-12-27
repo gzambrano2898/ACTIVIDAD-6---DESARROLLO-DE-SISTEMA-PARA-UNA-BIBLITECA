@@ -1,0 +1,527 @@
+<!-- Pagina de gestion del catalogo de libros. -->
+<div class="px-4 py-7 sm:px-6 lg:px-8">
+
+  <!-- Encabezado de libros -->
+
+  <section class="relative overflow-hidden rounded-3xl
+           bg-gradient-to-br from-slate-950
+           via-slate-900 to-emerald-950
+           px-6 py-8 text-white shadow-xl
+           shadow-slate-900/10 sm:px-8 lg:px-10">
+
+    <div class="absolute -right-24 -top-24 h-72 w-72
+             rounded-full bg-emerald-500/20 blur-3xl"></div>
+
+    <div class="relative z-10 flex flex-col gap-6
+             sm:flex-row sm:items-center sm:justify-between">
+
+      <div>
+
+        <div class="mb-4 inline-flex items-center gap-2
+                 rounded-full border border-white/10
+                 bg-white/10 px-3 py-1.5 text-xs
+                 font-medium text-emerald-100">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+
+          Catálogo bibliográfico
+        </div>
+
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+          Gestión de libros
+        </h1>
+
+        <p class="mt-3 max-w-2xl text-sm leading-6
+                 text-slate-300 sm:text-base">
+          Consulta, registra y administra los libros disponibles
+          dentro de la biblioteca universitaria.
+        </p>
+
+      </div>
+
+       <button
+        type="button"
+         (click)="abrirModalNuevoLibro()"
+         class="inline-flex w-fit items-center justify-center
+         gap-2 rounded-xl bg-emerald-500 px-5 py-3
+         text-sm font-semibold text-white shadow-lg
+         shadow-emerald-950/30 transition
+         hover:-translate-y-0.5 hover:bg-emerald-400
+         cursor-pointer">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+        </svg>
+
+        Nuevo libro
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Buscador local del catalogo. -->
+
+  <section class="mt-7 rounded-2xl border border-slate-200
+           bg-white p-5 shadow-sm">
+
+    <div class="flex flex-col gap-4
+             md:flex-row md:items-center md:justify-between">
+
+      <div class="relative w-full md:max-w-xl">
+
+        <svg class="pointer-events-none absolute left-4 top-1/2
+                 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+        </svg>
+
+        <input type="search" [(ngModel)]="textoBusqueda" (input)="buscarLibros()"
+          placeholder="Buscar por título, autor, ISBN, editorial o categoría..." class="w-full rounded-xl border border-slate-200
+                 bg-slate-50 py-3 pl-11 pr-4 text-sm
+                 text-slate-700 outline-none transition
+                 placeholder:text-slate-400
+                 focus:border-emerald-500 focus:bg-white
+                 focus:ring-4 focus:ring-emerald-500/10" />
+
+      </div>
+
+      <div class="text-sm text-slate-500">
+        {{ librosFiltrados.length }}
+        libro(s) encontrado(s)
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Estado de carga mientras se consulta el microservicio de libros. -->
+
+  @if (cargando) {
+  <section class="mt-7 rounded-2xl border border-slate-200
+             bg-white px-6 py-14 text-center shadow-sm">
+    <div class="mx-auto h-9 w-9 animate-spin rounded-full
+               border-4 border-slate-200
+               border-t-emerald-500"></div>
+
+    <p class="mt-4 text-sm text-slate-500">
+      Cargando libros...
+    </p>
+  </section>
+  }
+
+  <!-- Estado de error cuando no se pudo obtener informacion del backend. -->
+
+  @if (mensajeError) {
+  <div class="mt-7 rounded-2xl border border-red-200
+             bg-red-50 px-5 py-4 text-sm text-red-700">
+    {{ mensajeError }}
+  </div>
+  }
+
+  <!-- Tabla principal con libros filtrados y acciones de edicion/eliminacion. -->
+
+  @if (!cargando && !mensajeError) {
+
+  <section class="mt-7 overflow-hidden rounded-2xl
+             border border-slate-200 bg-white shadow-sm">
+
+    <div class="flex items-center justify-between
+               border-b border-slate-200 px-6 py-5">
+
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">
+          Catálogo de libros
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+          Listado de libros registrados en el sistema.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="overflow-x-auto">
+
+      <table class="min-w-full">
+
+        <thead class="bg-slate-50/80">
+
+          <tr>
+
+            <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Código
+            </th>
+
+            <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Libro
+            </th>
+
+            <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Autor
+            </th>
+
+            <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Categoría
+            </th>
+
+            <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Disponibilidad
+            </th>
+
+            <th class="px-6 py-4 text-right text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+              Acciones
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody class="divide-y divide-slate-100">
+
+          @for (
+          libro of librosFiltrados;
+          track libro.id_libro
+          ) {
+          <!-- Fila generada por cada libro disponible en librosFiltrados. -->
+
+          <tr class="transition hover:bg-slate-50">
+
+            <td class="whitespace-nowrap px-6 py-4
+                         text-sm font-semibold text-slate-700">
+              #{{ libro.id_libro }}
+            </td>
+
+            <td class="px-6 py-4">
+
+              <p class="text-sm font-semibold text-slate-900">
+                {{ libro.titulo }}
+              </p>
+
+              <p class="mt-1 text-xs text-slate-500">
+                ISBN: {{ libro.ISBN }}
+              </p>
+
+              <p class="mt-1 text-xs text-slate-400">
+                {{ libro.editorial || 'Sin editorial' }}
+                ·
+                {{ libro.anio || 'Sin año' }}
+              </p>
+
+            </td>
+
+            <td class="px-6 py-4 text-sm text-slate-600">
+              {{ libro.autor }}
+            </td>
+
+            <td class="px-6 py-4">
+
+              <span class="inline-flex rounded-full
+                           bg-blue-50 px-3 py-1
+                           text-xs font-semibold text-blue-700">
+                {{ libro.categoria }}
+              </span>
+
+            </td>
+
+            <td class="px-6 py-4">
+
+              @if ((libro.disponible ?? 0) > 0) {
+
+              <span class="inline-flex rounded-full
+                             bg-emerald-50 px-3 py-1
+                             text-xs font-semibold text-emerald-700">
+                {{ libro.disponible }}
+                de
+                {{ libro.cantidad }}
+                disponibles
+              </span>
+
+              } @else {
+
+              <span class="inline-flex rounded-full
+                             bg-red-50 px-3 py-1
+                             text-xs font-semibold text-red-700">
+                No disponible
+              </span>
+
+              }
+
+            </td>
+
+            <td class="whitespace-nowrap px-6 py-4 text-right">
+
+              <div class="flex justify-end gap-2">
+
+                <button type="button" (click)="editarLibro(libro)" class="rounded-lg border border-slate-200
+                             px-3 py-2 text-xs font-semibold
+                             text-slate-600 transition
+                             hover:border-blue-200
+                             hover:bg-blue-50
+                             hover:text-blue-700">
+                  Editar
+                </button>
+
+                <button type="button" (click)="eliminarLibro(libro)" class="rounded-lg border border-red-200
+                             px-3 py-2 text-xs font-semibold
+                             text-red-600 transition
+                             hover:bg-red-50">
+                  Eliminar
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          }
+
+          <!-- Estado vacio despues de aplicar filtros o cuando no hay registros. -->
+          @if (librosFiltrados.length === 0) {
+
+          <tr>
+            <td colspan="6" class="px-6 py-14 text-center">
+              <p class="text-sm font-semibold text-slate-700">
+                No se encontraron libros
+              </p>
+
+              <p class="mt-1 text-sm text-slate-500">
+                Prueba escribiendo otro título, autor o categoría.
+              </p>
+            </td>
+          </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  }
+
+  @if (modalNuevoLibroAbierto) {
+  <!-- Modal reutilizado para crear y editar libros. -->
+
+  <div class="fixed inset-0 z-[100] flex items-center
+           justify-center bg-slate-950/60 px-4 py-8
+           backdrop-blur-sm">
+
+    <button type="button" aria-label="Cerrar formulario" (click)="cerrarModalNuevoLibro()"
+      class="absolute inset-0 cursor-default"></button>
+
+    <section class="relative z-10 max-h-full w-full max-w-3xl
+             overflow-y-auto rounded-3xl bg-white shadow-2xl">
+
+      <header class="flex items-start justify-between
+               border-b border-slate-200 px-6 py-5 sm:px-8">
+        <div>
+          <p class="text-sm font-semibold text-emerald-600">
+            Catálogo bibliográfico
+          </p>
+
+          <h2 class="mt-1 text-2xl font-bold text-slate-900">
+            {{ libroEditando ? 'Editar libro' : 'Registrar nuevo libro' }}
+          </h2>
+
+          <p class="mt-2 text-sm text-slate-500">
+            {{ libroEditando ? 'Actualiza la informacion del libro seleccionado.' : 'Completa la informacion del libro que deseas agregar.' }}
+          </p>
+        </div>
+
+        <button type="button" (click)="cerrarModalNuevoLibro()" [disabled]="guardandoLibro" class="rounded-xl border border-slate-200
+                 p-2 text-slate-500 transition
+                 hover:bg-slate-100
+                 disabled:cursor-not-allowed
+                 disabled:opacity-50">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <form #formularioLibro="ngForm" (ngSubmit)="guardarLibro()" class="px-6 py-6 sm:px-8">
+
+        <div class="grid gap-5 md:grid-cols-2">
+
+          <div>
+            <label for="isbn" class="mb-2 block text-sm font-semibold text-slate-700">
+              ISBN
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="isbn" name="ISBN" type="text" required maxlength="50" [(ngModel)]="nuevoLibro.ISBN"
+              placeholder="Ejemplo: 978-84-376-0494-7" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="categoria" class="mb-2 block text-sm font-semibold text-slate-700">
+              Categoría
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="categoria" name="categoria" type="text" required maxlength="100"
+              [(ngModel)]="nuevoLibro.categoria" placeholder="Ejemplo: Programación" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="titulo" class="mb-2 block text-sm font-semibold text-slate-700">
+              Título
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="titulo" name="titulo" type="text" required maxlength="200" [(ngModel)]="nuevoLibro.titulo"
+              placeholder="Ingresa el título del libro" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="autor" class="mb-2 block text-sm font-semibold text-slate-700">
+              Autor
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="autor" name="autor" type="text" required maxlength="150" [(ngModel)]="nuevoLibro.autor"
+              placeholder="Nombre del autor" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="editorial" class="mb-2 block text-sm font-semibold text-slate-700">
+              Editorial
+            </label>
+
+            <input id="editorial" name="editorial" type="text" maxlength="150" [(ngModel)]="nuevoLibro.editorial"
+              placeholder="Nombre de la editorial" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="anio" class="mb-2 block text-sm font-semibold text-slate-700">
+              Año de publicación
+            </label>
+
+            <input id="anio" name="anio" type="number" min="0" [(ngModel)]="nuevoLibro.anio" placeholder="Ejemplo: 2026"
+              class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="cantidad" class="mb-2 block text-sm font-semibold text-slate-700">
+              Cantidad total
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="cantidad" name="cantidad" type="number" min="0" required [(ngModel)]="nuevoLibro.cantidad"
+              placeholder="Ejemplo: 10" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+          <div>
+            <label for="disponible" class="mb-2 block text-sm font-semibold text-slate-700">
+              Cantidad disponible
+              <span class="text-red-500">*</span>
+            </label>
+
+            <input id="disponible" name="disponible" type="number" min="0" required [(ngModel)]="nuevoLibro.disponible"
+              placeholder="Ejemplo: 10" class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+          </div>
+
+        </div>
+
+        @if (mensajeFormulario) {
+        <div class="mt-5 rounded-xl border border-red-200
+                   bg-red-50 px-4 py-3 text-sm text-red-700">
+          {{ mensajeFormulario }}
+        </div>
+        }
+
+        <div class="mt-7 flex flex-col-reverse gap-3
+                 border-t border-slate-200 pt-5
+                 sm:flex-row sm:justify-end">
+          <button type="button" (click)="cerrarModalNuevoLibro()" [disabled]="guardandoLibro" class="rounded-xl border border-slate-200
+                   px-5 py-3 text-sm font-semibold
+                   text-slate-600 transition
+                   hover:bg-slate-100
+                   disabled:cursor-not-allowed
+                   disabled:opacity-50">
+            Cancelar
+          </button>
+
+          <button type="submit" [disabled]="guardandoLibro"
+            class="inline-flex items-center justify-center
+                   gap-2 rounded-xl bg-emerald-500
+                   px-5 py-3 text-sm font-semibold
+                   text-white transition hover:bg-emerald-600
+                   disabled:cursor-not-allowed
+                   disabled:bg-slate-300">
+            @if (guardandoLibro) {
+              <span class="h-4 w-4 animate-spin rounded-full
+                       border-2 border-white/40
+                       border-t-white"></span>
+              {{ libroEditando ? 'Guardando...' : 'Registrando...' }}
+            } @else {
+              {{ libroEditando ? 'Guardar cambios' : 'Registrar libro' }}
+            }
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+  }
+
+</div>

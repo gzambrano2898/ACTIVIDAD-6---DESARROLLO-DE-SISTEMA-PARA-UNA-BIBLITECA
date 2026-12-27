@@ -1,0 +1,887 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap');
+@import 'tailwindcss';
+
+/* Biblioteca UTM: sistema editorial de tinta, papel y cobre. */
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+  --color-slate-50: #faf7f1;
+  --color-slate-100: #f0e9dc;
+  --color-slate-200: #dfd3bf;
+  --color-slate-300: #c8b89d;
+  --color-slate-400: #9c8a70;
+  --color-slate-500: #75624d;
+  --color-slate-600: #594736;
+  --color-slate-700: #413327;
+  --color-slate-800: #30251e;
+  --color-slate-900: #211914;
+  --color-slate-950: #17100d;
+  --color-emerald-50: #fff8e8;
+  --color-emerald-100: #ffedc2;
+  --color-emerald-200: #fbd993;
+  --color-emerald-300: #efbe62;
+  --color-emerald-400: #df9f39;
+  --color-emerald-500: #c47a20;
+  --color-emerald-600: #a56218;
+  --color-emerald-700: #804914;
+  --color-emerald-800: #633811;
+  --color-emerald-900: #4d2b0e;
+  --color-emerald-950: #2d1908;
+  --color-green-50: #fff8e8;
+  --color-green-100: #ffedc2;
+  --color-green-200: #fbd993;
+  --color-green-300: #efbe62;
+  --color-green-400: #df9f39;
+  --color-green-500: #c47a20;
+  --color-green-600: #a56218;
+  --color-green-700: #804914;
+  --color-green-800: #633811;
+  --color-green-900: #4d2b0e;
+  --color-green-950: #2d1908;
+  --color-blue-50: #f0f2fb;
+  --color-blue-100: #dde2f5;
+  --color-blue-200: #c1cae9;
+  --color-blue-300: #9ba9d8;
+  --color-blue-400: #7284c2;
+  --color-blue-500: #5369a7;
+  --color-blue-600: #40538a;
+  --color-blue-700: #33436f;
+  --color-blue-800: #293657;
+  --color-blue-900: #222d48;
+  --color-blue-950: #151c31;
+}
+
+/* Configuracion base del tema claro. */
+:root {
+  color-scheme: light;
+}
+
+/* La clase dark se agrega desde ThemeService para activar estilos oscuros. */
+html.dark {
+  color-scheme: dark;
+}
+
+/* Transicion general para que los cambios de tema no sean bruscos. */
+body {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+/* Sobrescrituras globales para adaptar componentes Tailwind al modo oscuro. */
+.dark body,
+.dark .bg-slate-100,
+.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/70 {
+  background-color: #111827 !important;
+}
+
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50 {
+  background-color: #0b1220 !important;
+}
+
+.dark .bg-slate-100,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #1f2937 !important;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  background-color: #182235 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-400 {
+  color: #64748b !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-white\/10 {
+  border-color: #334155 !important;
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1f2937 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0b1220 !important;
+  border-color: #334155 !important;
+  color: #e5e7eb !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  background-color: #111827 !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14) !important;
+}
+
+.dark .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+.dark .bg-violet-50 {
+  background-color: rgba(139, 92, 246, 0.16) !important;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(249, 115, 22, 0.14) !important;
+}
+
+.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.20) !important;
+}
+
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700,
+.dark .text-emerald-600,
+.dark .text-green-700,
+.dark .text-green-600 {
+  color: #6ee7b7 !important;
+}
+
+.dark .text-blue-700,
+.dark .text-blue-600 {
+  color: #93c5fd !important;
+}
+
+.dark .text-violet-600 {
+  color: #c4b5fd !important;
+}
+
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: #fca5a5 !important;
+}
+
+.dark .text-orange-600 {
+  color: #fdba74 !important;
+}
+
+.dark .border-emerald-200,
+.dark .border-green-200,
+.dark .border-green-600 {
+  border-color: rgba(16, 185, 129, 0.38) !important;
+}
+
+.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.38) !important;
+}
+
+.dark .border-violet-200 {
+  border-color: rgba(139, 92, 246, 0.38) !important;
+}
+
+.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.38) !important;
+}
+
+.dark .border-orange-200 {
+  border-color: rgba(249, 115, 22, 0.38) !important;
+}
+
+.dark .hover\:bg-emerald-50:hover,
+.dark .hover\:bg-green-50:hover {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+.dark .hover\:bg-blue-50:hover {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+}
+
+.dark .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+}
+
+.dark .hover\:bg-orange-50:hover {
+  background-color: rgba(249, 115, 22, 0.18) !important;
+}
+
+.dark .shadow-sm,
+.dark .shadow-xl,
+.dark .shadow-2xl {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.30) !important;
+}
+
+.dark table {
+  color: #e5e7eb;
+}
+
+.dark option {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+/* Acabados compartidos que unifican formularios, paneles y tablas. */
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-slate-800);
+  background:
+    radial-gradient(circle at 8% 0%, rgb(251 217 147 / 0.34), transparent 27rem),
+    radial-gradient(circle at 100% 18%, rgb(83 105 167 / 0.12), transparent 30rem),
+    var(--color-slate-50);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+button, a {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+button:not(:disabled):hover { transform: translateY(-1px); }
+
+input:not([type='checkbox']):not([type='radio']), select, textarea {
+  border-radius: 0.85rem !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+section.rounded-2xl, section.rounded-3xl, .rounded-2xl, .rounded-3xl {
+  border-radius: 1.35rem;
+}
+
+::selection {
+  color: #fffaf0;
+  background: var(--color-emerald-600);
+}
+
+/* Sobrescribe el antiguo verde para conservar la identidad cobre también en modo oscuro. */
+html.dark body {
+  color: #f4eadb;
+  background:
+    radial-gradient(circle at 12% 0%, rgb(196 122 32 / 0.18), transparent 26rem),
+    radial-gradient(circle at 100% 12%, rgb(83 105 167 / 0.18), transparent 32rem),
+    #17100d;
+}
+
+.dark .bg-slate-100, .dark .bg-slate-50 { background-color: #211914 !important; }
+.dark .bg-white, .dark .bg-white\/90, .dark .bg-white\/70 { background-color: #2a2019 !important; }
+.dark .bg-slate-50\/80 { background-color: #251c16 !important; }
+.dark .hover\:bg-slate-100:hover { background-color: #342820 !important; }
+.dark .hover\:bg-slate-50:hover { background-color: #30251e !important; }
+.dark .text-slate-900, .dark .text-slate-800 { color: #fff8ed !important; }
+.dark .text-slate-700, .dark .text-slate-600 { color: #eadbc7 !important; }
+.dark .text-slate-500 { color: #c5b297 !important; }
+.dark .text-slate-400 { color: #9c8a70 !important; }
+.dark .border-slate-100, .dark .border-slate-200, .dark .border-slate-300, .dark .border-white\/10 { border-color: #4a392d !important; }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #423126 !important; }
+.dark input, .dark select, .dark textarea { background-color: #211914 !important; border-color: #574333 !important; color: #fff5e6 !important; }
+.dark input::placeholder, .dark textarea::placeholder { color: #9c8a70 !important; }
+.dark input:focus, .dark select:focus, .dark textarea:focus { background-color: #2a2019 !important; border-color: #df9f39 !important; box-shadow: 0 0 0 4px rgb(223 159 57 / 0.16) !important; }
+.dark .bg-emerald-50, .dark .bg-green-50, .dark .bg-orange-50 { background-color: rgb(196 122 32 / 0.16) !important; }
+.dark .bg-blue-50 { background-color: rgb(83 105 167 / 0.18) !important; }
+.dark .text-emerald-900, .dark .text-emerald-800, .dark .text-emerald-700, .dark .text-emerald-600, .dark .text-green-700, .dark .text-green-600, .dark .text-orange-600 { color: #f3c16b !important; }
+.dark .text-blue-700, .dark .text-blue-600 { color: #b9c5f4 !important; }
+.dark .border-emerald-200, .dark .border-green-200, .dark .border-green-600, .dark .border-orange-200 { border-color: rgb(223 159 57 / 0.4) !important; }
+.dark .border-blue-200 { border-color: rgb(114 132 194 / 0.42) !important; }
+.dark .hover\:bg-emerald-50:hover, .dark .hover\:bg-green-50:hover, .dark .hover\:bg-orange-50:hover { background-color: rgb(196 122 32 / 0.22) !important; }
+.dark .hover\:bg-blue-50:hover { background-color: rgb(83 105 167 / 0.24) !important; }
+.dark .shadow-sm, .dark .shadow-xl, .dark .shadow-2xl { box-shadow: 0 22px 60px rgb(0 0 0 / 0.36) !important; }
+.dark table { color: #f4eadb; }
+.dark option { background-color: #2a2019; color: #fff5e6; }
+
+@media (min-width: 1024px) {
+  .dashboard-layout.sidebar-compact .dashboard-content { padding-left: 5rem; }
+  .dashboard-layout.sidebar-compact .menu-text { display: none; }
+  .dashboard-layout.sidebar-compact aside nav { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .dashboard-layout.sidebar-compact aside nav a { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .dashboard-layout.sidebar-compact aside > div:first-child { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .dashboard-layout.sidebar-compact aside > div:last-child { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .dashboard-layout.sidebar-compact .profile-avatar { display: none; }
+}
+
+/* Los iconos de la sección activa mantienen el mismo contraste que su etiqueta. */
+.dashboard-layout aside nav a.bg-emerald-500 svg { color: #fffaf0; }
+
+/* -------------------------------------------------------------------------
+   Rediseño "Nebula": una identidad digital nocturna para toda la aplicación.
+   Estas reglas son deliberadamente visuales: no modifican plantillas, rutas,
+   enlaces, bindings ni la lógica de los componentes.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --nebula-ink: #101225;
+  --nebula-panel: #ffffff;
+  --nebula-violet: #6d4aff;
+  --nebula-cyan: #00d5c8;
+  --nebula-coral: #ff6b77;
+  --nebula-mist: #f4f5ff;
+}
+
+body {
+  color: #252843;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--nebula-mist);
+  background-image:
+    radial-gradient(circle at 4% 4%, rgb(109 74 255 / .15), transparent 25rem),
+    radial-gradient(circle at 96% 8%, rgb(0 213 200 / .13), transparent 22rem),
+    linear-gradient(135deg, rgb(255 255 255 / .55), transparent 55%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+
+/* El lienzo privado se convierte en una interfaz de estudio digital. */
+.dashboard-layout {
+  background: transparent !important;
+}
+
+.dashboard-layout aside {
+  border-right-color: rgb(255 255 255 / .08) !important;
+  background:
+    radial-gradient(circle at 0% 2%, rgb(109 74 255 / .5), transparent 18rem),
+    linear-gradient(160deg, #171933 0%, #0d0f22 58%, #16112b 100%) !important;
+}
+
+.dashboard-layout aside::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image: linear-gradient(rgb(255 255 255 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 62%);
+}
+
+.dashboard-layout aside > * { position: relative; z-index: 1; }
+.dashboard-layout aside nav a { border-radius: .9rem !important; }
+.dashboard-layout aside nav a.bg-emerald-500 {
+  color: #fff !important;
+  background: linear-gradient(110deg, #6d4aff, #9d52ff) !important;
+  box-shadow: 0 12px 26px rgb(92 58 230 / .32) !important;
+}
+.dashboard-layout aside nav a:hover { background-color: rgb(255 255 255 / .10) !important; }
+.dashboard-layout aside nav a:hover svg { color: #70f2e5 !important; }
+
+.dashboard-layout header {
+  border-bottom-color: rgb(105 99 162 / .12) !important;
+  background: rgb(255 255 255 / .72) !important;
+  box-shadow: 0 8px 28px rgb(36 28 92 / .04);
+}
+
+section.rounded-2xl, section.rounded-3xl, .rounded-2xl, .rounded-3xl {
+  border-radius: 1.65rem;
+}
+
+/* Tarjetas, tablas y formularios toman profundidad suave y acentos violeta. */
+.bg-white, .bg-white\/90, .bg-white\/70 {
+  box-shadow: 0 14px 36px rgb(42 34 105 / .055);
+}
+
+.border-slate-100, .border-slate-200, .border-slate-300 {
+  border-color: #e4e5f3 !important;
+}
+
+input:not([type='checkbox']):not([type='radio']), select, textarea {
+  border-radius: .9rem !important;
+  border-color: #e0e1f0 !important;
+  background-color: #fbfbff !important;
+  box-shadow: none !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--nebula-violet) !important;
+  box-shadow: 0 0 0 4px rgb(109 74 255 / .12) !important;
+}
+
+.bg-emerald-500, .bg-green-500, .bg-green-600 {
+  background-color: var(--nebula-violet) !important;
+}
+.hover\:bg-emerald-600:hover, .hover\:bg-green-700:hover { background-color: #5536dd !important; }
+.text-emerald-600, .text-emerald-700, .text-green-600, .text-green-700 { color: #6240eb !important; }
+.border-emerald-200, .border-green-200, .border-green-600 { border-color: #cfc5ff !important; }
+.bg-emerald-50, .bg-green-50 { background-color: #f0edff !important; }
+.hover\:bg-emerald-50:hover, .hover\:bg-green-50:hover { background-color: #e8e3ff !important; }
+
+button:not(:disabled), a { transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease !important; }
+button:not(:disabled):hover, a:hover { transform: translateY(-2px); }
+
+/* Las pantallas públicas adquieren una composición editorial luminosa. */
+main.relative.min-h-screen {
+  background:
+    radial-gradient(circle at 8% 12%, rgb(109 74 255 / .22), transparent 22rem),
+    radial-gradient(circle at 93% 85%, rgb(0 213 200 / .20), transparent 24rem),
+    #f4f5ff !important;
+}
+
+main.relative.min-h-screen > section {
+  border: 1px solid rgb(255 255 255 / .8);
+  box-shadow: 0 32px 80px rgb(32 23 89 / .16) !important;
+}
+
+main.relative.min-h-screen > section > div:first-child {
+  background-color: #13162f !important;
+  background-blend-mode: luminosity, normal !important;
+}
+
+main.relative.min-h-screen > section > div:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(140deg, rgb(109 74 255 / .55), transparent 48%, rgb(0 213 200 / .22));
+}
+
+main.relative.min-h-screen > section > div:first-child > * { position: relative; z-index: 1; }
+
+/* Modo oscuro: conserva la misma identidad y asegura contraste de controles. */
+html.dark body {
+  color: #eef0ff;
+  background:
+    radial-gradient(circle at 8% 0%, rgb(109 74 255 / .28), transparent 26rem),
+    radial-gradient(circle at 100% 18%, rgb(0 213 200 / .14), transparent 28rem),
+    #0c0e20;
+}
+.dark .dashboard-layout aside { background: linear-gradient(160deg, #171933, #090a17 70%) !important; }
+.dark .dashboard-layout header { background: rgb(17 19 42 / .75) !important; }
+.dark .bg-white, .dark .bg-white\/90, .dark .bg-white\/70 { background-color: #171a35 !important; }
+.dark .bg-slate-50, .dark .bg-slate-100 { background-color: #10132b !important; }
+.dark input, .dark select, .dark textarea { background-color: #0f1228 !important; border-color: #34365b !important; }
+.dark .bg-emerald-50, .dark .bg-green-50 { background-color: rgb(109 74 255 / .17) !important; }
+.dark .text-emerald-600, .dark .text-emerald-700, .dark .text-green-600, .dark .text-green-700 { color: #afa1ff !important; }
+
+@media (max-width: 640px) {
+  body { background-size: auto, auto, auto; }
+  main.relative.min-h-screen > section { border-radius: 1.35rem !important; }
+}
+
+/* -------------------------------------------------------------------------
+   ATELIER / REDISEÑO ESTRUCTURAL
+   La aplicación deja el patrón "sidebar + tarjetas convencionales" y pasa a
+   un escritorio de biblioteca con rail flotante, superficie de trabajo y
+   módulos de catálogo. Se apoya solo en selectores visuales.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --atelier-black: #121314;
+  --atelier-paper: #f6f5f0;
+  --atelier-lime: #d8ff48;
+  --atelier-blue: #2457ff;
+  --atelier-line: #deded8;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--atelier-black);
+  background-color: var(--atelier-paper);
+  background-image: radial-gradient(#d7d6ce 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+h1, h2, h3, h4 { font-family: 'Archivo Black', 'Syne', sans-serif; letter-spacing: -.06em; }
+
+/* --- Área privada: rail flotante y mesa de trabajo --- */
+@media (min-width: 1024px) {
+  .workspace-shell { padding: 18px; }
+  .workspace-shell > aside {
+    top: 18px !important;
+    bottom: 18px !important;
+    left: 18px !important;
+    border: 0 !important;
+    border-radius: 26px !important;
+    width: 270px !important;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--atelier-black), 0 22px 42px rgb(0 0 0 / .14) !important;
+  }
+  .workspace-shell.sidebar-compact > aside { width: 72px !important; }
+  .workspace-shell > .dashboard-content { padding-left: 288px !important; }
+  .workspace-shell.sidebar-compact > .dashboard-content { padding-left: 90px !important; }
+  .workspace-shell .dashboard-content > header {
+    top: 18px !important;
+    margin-right: 0;
+    border: 2px solid var(--atelier-black) !important;
+    border-radius: 18px !important;
+  }
+}
+
+.workspace-shell > aside {
+  background: var(--atelier-black) !important;
+}
+.workspace-shell > aside::before { display: none; }
+.workspace-shell > aside > div:first-child {
+  height: 100px !important;
+  border-color: rgb(255 255 255 / .18) !important;
+}
+.workspace-shell > aside > div:first-child > div:first-child {
+  border-radius: 0 !important;
+  background: var(--atelier-lime) !important;
+  color: var(--atelier-black) !important;
+  box-shadow: 5px 5px 0 #fff !important;
+}
+.workspace-shell > aside h1 { font-family: 'Archivo Black', sans-serif; letter-spacing: -.1em; }
+.workspace-shell aside nav { padding-top: 28px !important; }
+.workspace-shell aside nav a {
+  margin-bottom: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px !important;
+}
+.workspace-shell aside nav a.bg-emerald-500 {
+  color: var(--atelier-black) !important;
+  background: var(--atelier-lime) !important;
+  box-shadow: 4px 4px 0 #fff !important;
+}
+.workspace-shell aside nav a.bg-emerald-500 svg { color: var(--atelier-black) !important; }
+.workspace-shell aside nav a:hover { border-color: var(--atelier-lime); background: transparent !important; }
+.workspace-shell > aside > div:last-child { border-color: rgb(255 255 255 / .18) !important; }
+.workspace-shell .profile-avatar { border-radius: 10px !important; background: var(--atelier-blue) !important; }
+
+.workspace-shell .dashboard-content > header {
+  height: 64px !important;
+  background: #fff !important;
+  box-shadow: 4px 4px 0 var(--atelier-black) !important;
+}
+.workspace-shell .dashboard-content > header button { border-radius: 8px !important; }
+.workspace-shell .dashboard-content > section { padding-top: 28px !important; }
+
+/* Convierte los encabezados de módulos en fichas de catálogo asimétricas. */
+.workspace-shell main > section.relative.overflow-hidden {
+  border: 2px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: 7px 7px 0 var(--atelier-blue) !important;
+}
+.workspace-shell main > section.relative.overflow-hidden::before {
+  content: 'BIBLIOTECA / SISTEMA DE GESTIÓN';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 7px 13px;
+  color: var(--atelier-black);
+  background: var(--atelier-lime);
+  font: 700 9px/1 'Manrope', sans-serif;
+  letter-spacing: .12em;
+}
+.workspace-shell main > section.relative.overflow-hidden h1,
+.workspace-shell main > section.relative.overflow-hidden h2 { font-size: clamp(1.7rem, 3vw, 2.8rem) !important; }
+.workspace-shell main > section.relative.overflow-hidden button {
+  border-radius: 0 !important;
+  border: 2px solid var(--atelier-black) !important;
+  background: var(--atelier-lime) !important;
+  color: var(--atelier-black) !important;
+  box-shadow: 4px 4px 0 var(--atelier-black) !important;
+}
+
+/* Paneles de controles y tablas: bordes de impresión y cabeceras contrastadas. */
+.workspace-shell main > section.mt-7 {
+  border: 2px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: 5px 5px 0 rgb(18 19 20 / .18) !important;
+}
+.workspace-shell main > section.mt-7.overflow-hidden { box-shadow: 7px 7px 0 var(--atelier-lime) !important; }
+.workspace-shell table thead { background: var(--atelier-black) !important; }
+.workspace-shell table thead th { color: #fff !important; font-family: 'Manrope', sans-serif; }
+.workspace-shell table tbody tr:hover { background: #f0ffd1 !important; }
+.workspace-shell table tbody td:first-child { font-family: 'DM Mono', monospace; font-weight: 600; }
+.workspace-shell main .rounded-full { border-radius: 6px !important; }
+.workspace-shell main .bg-emerald-100, .workspace-shell main .bg-green-100 { background: var(--atelier-lime) !important; color: var(--atelier-black) !important; }
+.workspace-shell input:not([type='checkbox']), .workspace-shell select, .workspace-shell textarea {
+  border: 2px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+.workspace-shell input:focus, .workspace-shell select:focus, .workspace-shell textarea:focus { box-shadow: 4px 4px 0 var(--atelier-lime) !important; }
+
+/* Modales como hojas de ficha, separados visualmente de los módulos. */
+.workspace-shell .fixed.inset-0.z-\[100\] > section {
+  border: 3px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  box-shadow: 11px 11px 0 var(--atelier-lime) !important;
+}
+.workspace-shell .fixed.inset-0.z-\[100\] header { background: #fff !important; }
+.workspace-shell .fixed.inset-0.z-\[100\] button[type='submit'] {
+  border: 2px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  background: var(--atelier-blue) !important;
+  box-shadow: 4px 4px 0 var(--atelier-black) !important;
+}
+
+/* --- Acceso público: póster tipográfico en vez de tarjeta corporativa --- */
+.auth-portal {
+  align-items: stretch !important;
+  padding: 22px !important;
+  background: var(--atelier-lime) !important;
+  background-image: linear-gradient(90deg, rgb(18 19 20 / .12) 1px, transparent 1px), linear-gradient(rgb(18 19 20 / .12) 1px, transparent 1px) !important;
+  background-size: 38px 38px !important;
+}
+.auth-canvas {
+  max-width: none !important;
+  min-height: calc(100vh - 44px);
+  border: 3px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  box-shadow: 12px 12px 0 var(--atelier-black) !important;
+}
+.auth-canvas > div:first-child {
+  display: flex !important;
+  background-color: var(--atelier-blue) !important;
+  background-image: none !important;
+}
+.auth-canvas > div:first-child::after {
+  background: linear-gradient(0deg, rgb(18 19 20 / .22), transparent 45%) !important;
+}
+.auth-canvas > div:first-child h1 { max-width: 550px; font-size: clamp(3rem, 5.6vw, 6.2rem) !important; line-height: .9 !important; }
+.auth-canvas > div:first-child h1 span { color: var(--atelier-lime) !important; }
+.auth-canvas > div:first-child > div > div:first-child > div:first-child {
+  border-radius: 0 !important;
+  background: var(--atelier-lime) !important;
+  color: var(--atelier-black) !important;
+}
+.auth-canvas > div:last-child { align-content: center; background: #fff !important; }
+.auth-canvas > div:last-child h2 { font-size: 2.6rem !important; }
+.auth-canvas input:not([type='checkbox']) { border: 2px solid var(--atelier-black) !important; border-radius: 0 !important; background: #fff !important; }
+.auth-canvas button[type='submit'] {
+  border: 2px solid var(--atelier-black) !important;
+  border-radius: 0 !important;
+  background: var(--atelier-black) !important;
+  box-shadow: 5px 5px 0 var(--atelier-lime) !important;
+}
+.auth-canvas a[class*='border-green'] { border: 2px solid var(--atelier-black) !important; border-radius: 0 !important; color: var(--atelier-black) !important; }
+.auth-portal > button { border: 2px solid var(--atelier-black) !important; border-radius: 0 !important; color: var(--atelier-black) !important; box-shadow: 3px 3px 0 var(--atelier-black) !important; }
+
+html.dark body { background: #171717 !important; background-image: radial-gradient(#3d3d3d 1px, transparent 1px) !important; }
+.dark .workspace-shell > aside { background: #070707 !important; }
+.dark .workspace-shell .dashboard-content > header, .dark .workspace-shell main > section, .dark .workspace-shell main > section.relative.overflow-hidden { background: #222 !important; border-color: #f4f3ed !important; }
+.dark .workspace-shell main > section.mt-7 { background: #222 !important; border-color: #f4f3ed !important; }
+.dark .workspace-shell input, .dark .workspace-shell select, .dark .workspace-shell textarea { background: #171717 !important; border-color: #f4f3ed !important; }
+
+@media (max-width: 1023px) {
+  .workspace-shell .dashboard-content > header { border-bottom: 2px solid var(--atelier-black) !important; background: #fff !important; }
+  .workspace-shell main > section.relative.overflow-hidden, .workspace-shell main > section.mt-7 { border-radius: 0 !important; }
+  .auth-portal { padding: 12px !important; }
+  .auth-canvas { min-height: calc(100vh - 24px); box-shadow: 7px 7px 0 var(--atelier-black) !important; }
+}
+
+/* Contraste accesible: estados de hover y lectura en ambos temas. */
+.workspace-shell aside nav a { color: #e8e9f0 !important; }
+.workspace-shell aside nav a svg { color: #b9c0d3 !important; }
+.workspace-shell aside nav a:hover {
+  color: #fff !important;
+  border-color: var(--atelier-lime) !important;
+  background: rgb(255 255 255 / .12) !important;
+}
+.workspace-shell aside nav a:hover svg { color: var(--atelier-lime) !important; }
+.workspace-shell aside nav a.bg-emerald-500:hover {
+  color: var(--atelier-black) !important;
+  background: var(--atelier-lime) !important;
+  border-color: var(--atelier-lime) !important;
+}
+.workspace-shell aside nav a.bg-emerald-500:hover svg { color: var(--atelier-black) !important; }
+
+/* Iconos de acción: color heredado y contraste claro en botones intensos. */
+button svg, a svg { flex-shrink: 0; }
+.workspace-shell button.bg-emerald-500, .workspace-shell button.bg-green-500,
+.workspace-shell button.bg-green-600, .auth-canvas button[type='submit'] { color: #fff !important; }
+.workspace-shell button.bg-emerald-500 svg, .workspace-shell button.bg-green-500 svg,
+.workspace-shell button.bg-green-600 svg, .auth-canvas button[type='submit'] svg { color: currentColor !important; }
+
+/* Los controles con fondo claro se vuelven más oscuros en hover; nunca pierden texto. */
+.workspace-shell .hover\:bg-slate-100:hover,
+.workspace-shell .hover\:bg-slate-50:hover,
+.auth-canvas .hover\:bg-green-50:hover,
+.auth-canvas .hover\:bg-blue-50:hover {
+  color: var(--atelier-black) !important;
+  background-color: #e9e8e2 !important;
+}
+.workspace-shell input::placeholder, .workspace-shell textarea::placeholder,
+.auth-canvas input::placeholder { color: #686a78 !important; opacity: 1; }
+
+html.dark .workspace-shell { color: #f7f7f2; }
+html.dark .workspace-shell main > section.relative.overflow-hidden,
+html.dark .workspace-shell main > section.mt-7 { color: #f7f7f2 !important; }
+html.dark .workspace-shell .text-slate-900,
+html.dark .workspace-shell .text-slate-800 { color: #fff !important; }
+html.dark .workspace-shell .text-slate-700,
+html.dark .workspace-shell .text-slate-600 { color: #e1e2e9 !important; }
+html.dark .workspace-shell .text-slate-500,
+html.dark .workspace-shell .text-slate-400 { color: #bec1ce !important; }
+html.dark .workspace-shell .dashboard-content > header { color: #fff !important; }
+html.dark .workspace-shell .dashboard-content > header button {
+  color: #f7f7f2 !important;
+  border-color: #f7f7f2 !important;
+  background: #222 !important;
+}
+html.dark .workspace-shell .dashboard-content > header button:hover {
+  color: var(--atelier-black) !important;
+  background: var(--atelier-lime) !important;
+}
+html.dark .workspace-shell input::placeholder,
+html.dark .workspace-shell textarea::placeholder { color: #aeb1c1 !important; }
+html.dark .workspace-shell table thead { background: #070707 !important; }
+html.dark .workspace-shell table tbody tr:hover { color: var(--atelier-black) !important; background: var(--atelier-lime) !important; }
+html.dark .auth-canvas > div:last-child { color: var(--atelier-black) !important; background: #fff !important; }
+
+/* Fondos lima siempre llevan contenido oscuro, incluidos iconos y estados. */
+.workspace-shell main > section.relative.overflow-hidden button,
+.workspace-shell main .bg-emerald-100,
+.workspace-shell main .bg-green-100 {
+  color: var(--atelier-black) !important;
+}
+.workspace-shell main > section.relative.overflow-hidden button svg,
+.workspace-shell main .bg-emerald-100 svg,
+.workspace-shell main .bg-green-100 svg { color: currentColor !important; }
+
+/* Las acciones primarias fuera de la cabecera conservan azul con texto blanco. */
+.workspace-shell main > section:not(.relative) button.bg-emerald-500,
+.workspace-shell main > section:not(.relative) button.bg-green-500,
+.workspace-shell main > section:not(.relative) button.bg-green-600 {
+  color: #fff !important;
+  background: var(--atelier-blue) !important;
+}
+.workspace-shell main > section:not(.relative) button.bg-emerald-500:hover,
+.workspace-shell main > section:not(.relative) button.bg-green-500:hover,
+.workspace-shell main > section:not(.relative) button.bg-green-600:hover {
+  color: #fff !important;
+  background: #123bd1 !important;
+}
+
+/* La fila resaltada no conserva las utilidades claras del tema oscuro. */
+html.dark .workspace-shell table tbody tr:hover .text-slate-900,
+html.dark .workspace-shell table tbody tr:hover .text-slate-800,
+html.dark .workspace-shell table tbody tr:hover .text-slate-700,
+html.dark .workspace-shell table tbody tr:hover .text-slate-600,
+html.dark .workspace-shell table tbody tr:hover .text-slate-500,
+html.dark .workspace-shell table tbody tr:hover .text-slate-400,
+html.dark .workspace-shell table tbody tr:hover .text-emerald-700,
+html.dark .workspace-shell table tbody tr:hover .text-green-700 {
+  color: var(--atelier-black) !important;
+}
+
+html.dark .workspace-shell main .bg-emerald-100,
+html.dark .workspace-shell main .bg-green-100,
+html.dark .workspace-shell main .bg-emerald-100 .text-emerald-700,
+html.dark .workspace-shell main .bg-green-100 .text-green-700 {
+  color: var(--atelier-black) !important;
+}
+
+/* Modo oscuro: una sola escala neutra evita texto decorativo sobre fondos oscuros. */
+html.dark .workspace-shell .text-slate-900,
+html.dark .workspace-shell .text-slate-800,
+html.dark .workspace-shell .text-slate-700,
+html.dark .workspace-shell .text-slate-600,
+html.dark .workspace-shell .text-slate-500,
+html.dark .workspace-shell .text-slate-400 { color: #f4f5f8 !important; }
+html.dark .workspace-shell .text-emerald-900,
+html.dark .workspace-shell .text-emerald-800,
+html.dark .workspace-shell .text-emerald-700,
+html.dark .workspace-shell .text-emerald-600,
+html.dark .workspace-shell .text-green-700,
+html.dark .workspace-shell .text-green-600,
+html.dark .workspace-shell .text-blue-700,
+html.dark .workspace-shell .text-blue-600,
+html.dark .workspace-shell .text-violet-600,
+html.dark .workspace-shell .text-orange-600 { color: #dfe2ea !important; }
+
+/* Selección de menú inequívoca en ambos temas: azul intenso + blanco puro. */
+.workspace-shell aside nav a.bg-emerald-500,
+.workspace-shell aside nav a.bg-emerald-500:hover {
+  color: #fff !important;
+  background: var(--atelier-blue) !important;
+  border-color: #fff !important;
+  box-shadow: 4px 4px 0 var(--atelier-lime) !important;
+}
+.workspace-shell aside nav a.bg-emerald-500 svg,
+.workspace-shell aside nav a.bg-emerald-500:hover svg,
+html.dark .workspace-shell aside nav a.bg-emerald-500 svg {
+  color: #fff !important;
+  stroke: currentColor !important;
+}
+
+/* Excepciones de superficie clara/lima: recuperan tinta oscura y legible. */
+html.dark .workspace-shell .bg-emerald-100,
+html.dark .workspace-shell .bg-green-100,
+html.dark .workspace-shell .bg-emerald-100 .text-emerald-700,
+html.dark .workspace-shell .bg-green-100 .text-green-700 { color: var(--atelier-black) !important; }
+
+/* Vistas públicas en oscuro: el formulario es una hoja clara, por lo tanto
+   todo su contenido usa tinta oscura. Evita herencias claras sobre blanco. */
+html.dark .auth-portal { background-color: #101114 !important; }
+html.dark .auth-canvas {
+  color: var(--atelier-black) !important;
+  border-color: #f4f5f8 !important;
+  background: #fff !important;
+}
+html.dark .auth-canvas > div:first-child { color: #fff !important; background-color: #142a9f !important; }
+html.dark .auth-canvas > div:last-child { color: var(--atelier-black) !important; background: #fff !important; }
+html.dark .auth-canvas .text-slate-900,
+html.dark .auth-canvas .text-slate-800,
+html.dark .auth-canvas .text-slate-700,
+html.dark .auth-canvas .text-slate-600,
+html.dark .auth-canvas .text-slate-500,
+html.dark .auth-canvas .text-slate-400 { color: #30313a !important; }
+html.dark .auth-canvas label,
+html.dark .auth-canvas p,
+html.dark .auth-canvas span { color: inherit; }
+html.dark .auth-canvas > div:last-child label,
+html.dark .auth-canvas > div:last-child p,
+html.dark .auth-canvas > div:last-child span { color: #30313a !important; }
+html.dark .auth-canvas input:not([type='checkbox']),
+html.dark .auth-canvas select,
+html.dark .auth-canvas textarea {
+  color: var(--atelier-black) !important;
+  background: #fff !important;
+  border-color: var(--atelier-black) !important;
+}
+html.dark .auth-canvas input::placeholder,
+html.dark .auth-canvas textarea::placeholder { color: #6a6d78 !important; }
+html.dark .auth-canvas input:focus,
+html.dark .auth-canvas select:focus,
+html.dark .auth-canvas textarea:focus { border-color: var(--atelier-blue) !important; box-shadow: 4px 4px 0 var(--atelier-lime) !important; }
+html.dark .auth-canvas button[type='submit'] { color: #fff !important; background: var(--atelier-black) !important; }
+html.dark .auth-canvas a[class*='border-green'] { color: var(--atelier-black) !important; background: #fff !important; }
+html.dark .auth-canvas a[class*='border-green']:hover { color: var(--atelier-black) !important; background: var(--atelier-lime) !important; }
+html.dark .auth-canvas .bg-slate-50 { background: #f0f0eb !important; }
+
+/* Mensajes semánticos con contraste completo sobre sus propios fondos. */
+html.dark .auth-canvas .bg-red-50 { color: #8f1726 !important; background: #ffe8e9 !important; }
+html.dark .auth-canvas .bg-green-50 { color: #123f35 !important; background: #e5faf1 !important; }

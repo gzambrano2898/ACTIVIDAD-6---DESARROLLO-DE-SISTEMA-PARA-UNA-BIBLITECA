@@ -1,0 +1,328 @@
+<!-- Pantalla publica para crear una cuenta de usuario. -->
+<main class="auth-portal relative flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8">
+    <!-- Boton de tema compartido con login. -->
+    <button type="button" (click)="alternarTema()" [attr.aria-label]="modoOscuro ? 'Activar modo claro' : 'Activar modo oscuro'"
+        class="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-xl
+        border border-slate-200 bg-white text-slate-600 shadow-sm transition
+        hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700">
+        @if (modoOscuro) {
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        } @else {
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+        </svg>
+        }
+    </button>
+
+    <section class="auth-canvas grid w-full max-w-6xl overflow-hidden rounded-3xl
+           bg-white shadow-2xl lg:grid-cols-[1fr_1.15fr]">
+
+
+        <!-- Panel informativo de marca mostrado en pantallas grandes. -->
+        <div class="relative hidden  overflow-hidden bg-cover
+             bg-center text-white lg:flex" style="
+            background-image:
+            linear-gradient(rgba(0,0,0,.70), rgba(0,0,0,.78)),
+            url('/images/fondo-login.webp');
+      ">
+            <div class="absolute inset-0 bg-gradient-to-br
+               from-black/10 via-transparent to-green-950/50"></div>
+
+            <div class="relative z-10 flex h-full w-full flex-col
+                p-12">
+
+
+                <div>
+                    <div class="inline-flex items-center gap-3 rounded-2xl
+                   border border-white/15 bg-white/10
+                   px-4 py-3 backdrop-blur-sm">
+                        <div class="flex h-11 w-11 items-center justify-center
+                     rounded-xl bg-green-500 text-lg font-black
+                     text-white shadow-lg">
+                            U
+                        </div>
+
+                        <div>
+                            <p class="text-lg font-bold leading-none">
+                                UTM
+                            </p>
+
+                            <p class="mt-1 text-xs text-white/70">
+                                Biblioteca digital
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="max-w-md mt-5">
+                    <span class="mb-5 inline-flex rounded-full
+                   border border-green-400/30 bg-green-500/10
+                   px-3 py-1 text-xs font-semibold uppercase
+                   tracking-[0.18em] text-green-300">
+                        Nuevo usuario
+                    </span>
+
+                    <h1 class="text-4xl font-black leading-[1.1]
+                   tracking-tight text-white xl:text-5xl">
+                        Forma parte de nuestra
+
+                        <span class="block text-green-400">
+                            comunidad bibliotecaria
+                        </span>
+                    </h1>
+
+                    <p class="mt-6 max-w-sm text-base leading-7 text-slate-200">
+                        Registra tus datos para consultar libros, gestionar préstamos
+                        y acceder a los servicios disponibles en la plataforma.
+                    </p>
+
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="h-px w-16 bg-green-400"></div>
+
+                        <span class="text-sm text-white/60">
+                            Registro rápido y seguro
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Formulario principal de registro. -->
+        <div class="p-6 sm:p-10 lg:p-12">
+
+            <header class="mb-8">
+                <p class="text-sm font-semibold uppercase
+                 tracking-wider text-green-600">
+                    Crear una cuenta
+                </p>
+
+                <h2 class="mt-2 text-3xl font-bold text-slate-800">
+                    Registro de usuario
+                </h2>
+
+                <p class="mt-2 text-slate-500">
+                    Completa los siguientes datos para registrarte en el sistema.
+                </p>
+            </header>
+
+
+            <!-- Mensaje de error calculado por validaciones del componente o respuesta del backend. -->
+            @if (mensajeError) {
+            <div class="mb-5 rounded-lg border border-red-200
+                 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                {{ mensajeError }}
+            </div>
+            }
+
+
+            <!-- Mensaje de exito antes de redirigir al login. -->
+            @if (mensajeExito) {
+            <div class="mb-5 rounded-lg border border-green-200
+                 bg-green-50 px-4 py-3 text-sm text-green-700" role="alert">
+                {{ mensajeExito }}
+            </div>
+            }
+
+            <form class="space-y-5" (ngSubmit)="registrarUsuario()">
+
+
+                <!-- Cedula: se limita a numeros desde el keydown y se valida en TypeScript. -->
+                <div>
+                    <label for="cedula" class="mb-2 block text-sm font-medium text-slate-700">
+                        Número de cédula
+                        <span class="text-red-500">*</span>
+                    </label>
+
+                    <input id="cedula" type="text" name="cedula" [(ngModel)]="usuario.id_usuario_cedula"
+                        placeholder="Ejemplo: 1723456789" maxlength="10" inputmode="numeric" autocomplete="off" required
+                        (keydown)="permitirSoloNumeros($event)" class="w-full rounded-lg border border-slate-300
+                   bg-white px-4 py-3 text-slate-800 outline-none
+                   transition placeholder:text-slate-400
+                   focus:border-green-500 focus:ring-4
+                   focus:ring-green-100">
+
+                    <p class="mt-1 text-xs text-slate-400">
+                        Debe contener exactamente 10 números.
+                    </p>
+                </div>
+
+
+                <!-- Nombre y apellido del usuario. -->
+                <div class="grid gap-5 sm:grid-cols-2">
+
+                    <div>
+                        <label for="nombre" class="mb-2 block text-sm font-medium text-slate-700">
+                            Nombre
+                            <span class="text-red-500">*</span>
+                        </label>
+
+                        <input id="nombre" type="text" name="nombre" [(ngModel)]="usuario.nombre"
+                            placeholder="Ingresa tu nombre" maxlength="100" autocomplete="given-name" required class="w-full rounded-lg border border-slate-300
+                     bg-white px-4 py-3 text-slate-800 outline-none
+                     transition placeholder:text-slate-400
+                     focus:border-green-500 focus:ring-4
+                     focus:ring-green-100">
+                    </div>
+
+                    <div>
+                        <label for="apellido" class="mb-2 block text-sm font-medium text-slate-700">
+                            Apellido
+                            <span class="text-red-500">*</span>
+                        </label>
+
+                        <input id="apellido" type="text" name="apellido" [(ngModel)]="usuario.apellido"
+                            placeholder="Ingresa tu apellido" maxlength="100" autocomplete="family-name" required class="w-full rounded-lg border border-slate-300
+                     bg-white px-4 py-3 text-slate-800 outline-none
+                     transition placeholder:text-slate-400
+                     focus:border-green-500 focus:ring-4
+                     focus:ring-green-100">
+                    </div>
+
+                </div>
+
+
+                <!-- Correo usado para registro e inicio de sesion. -->
+                <div>
+                    <label for="correoRegistro" class="mb-2 block text-sm font-medium text-slate-700">
+                        Correo electrónico
+                        <span class="text-red-500">*</span>
+                    </label>
+
+                    <input id="correoRegistro" type="email" name="correo" [(ngModel)]="usuario.correo"
+                        placeholder="usuario@correo.com" maxlength="150" autocomplete="email" required class="w-full rounded-lg border border-slate-300
+                   bg-white px-4 py-3 text-slate-800 outline-none
+                   transition placeholder:text-slate-400
+                   focus:border-green-500 focus:ring-4
+                   focus:ring-green-100">
+                </div>
+
+
+                <!-- Telefono de contacto del usuario. -->
+                <div>
+                    <label for="telefono" class="mb-2 block text-sm font-medium text-slate-700">
+                        Teléfono
+                        <span class="text-red-500">*</span>
+                    </label>
+
+                    <input id="telefono" type="tel" name="telefono" [(ngModel)]="usuario.telefono"
+                        placeholder="Ejemplo: 0999999999" maxlength="15" inputmode="numeric" autocomplete="tel" required
+                        (keydown)="permitirSoloNumeros($event)" class="w-full rounded-lg border border-slate-300
+                   bg-white px-4 py-3 text-slate-800 outline-none
+                   transition placeholder:text-slate-400
+                   focus:border-green-500 focus:ring-4
+                   focus:ring-green-100">
+                </div>
+
+
+                <!-- Password y confirmacion para validar coincidencia en frontend. -->
+                <div class="grid gap-5 sm:grid-cols-2">
+
+                    <div>
+                        <label for="password" class="mb-2 block text-sm font-medium text-slate-700">
+                            Contraseña
+                            <span class="text-red-500">*</span>
+                        </label>
+
+                        <input id="password" type="password" name="password" [(ngModel)]="usuario.password"
+                            placeholder="Mínimo 6 caracteres" maxlength="50" autocomplete="new-password" required class="w-full rounded-lg border border-slate-300
+             bg-white px-4 py-3 text-slate-800 outline-none
+             transition placeholder:text-slate-400
+             focus:border-green-500 focus:ring-4
+             focus:ring-green-100">
+
+                        <p class="mt-1 text-xs text-slate-400">
+                            Debe contener al menos 6 caracteres.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="confirmarPassword" class="mb-2 block text-sm font-medium text-slate-700">
+                            Confirmar contraseña
+                            <span class="text-red-500">*</span>
+                        </label>
+
+                        <input id="confirmarPassword" type="password" name="confirmarPassword"
+                            [(ngModel)]="usuario.confirmarPassword" placeholder="Repita la contraseña" maxlength="50"
+                            autocomplete="new-password" required class="w-full rounded-lg border border-slate-300
+             bg-white px-4 py-3 text-slate-800 outline-none
+             transition placeholder:text-slate-400
+             focus:border-green-500 focus:ring-4
+             focus:ring-green-100">
+                    </div>
+
+                </div>
+
+                <!-- Términos -->
+
+                <label class="flex cursor-pointer items-start gap-3
+                 rounded-lg bg-slate-50 p-4">
+                    <input type="checkbox" name="aceptarTerminos" [(ngModel)]="aceptarTerminos" class="mt-0.5 h-4 w-4 rounded border-slate-300
+                   text-green-600 focus:ring-green-500">
+
+                    <span class="text-sm leading-6 text-slate-600">
+                        Confirmo que los datos ingresados son correctos y acepto
+                        los términos y condiciones del sistema.
+                    </span>
+                </label>
+
+                <!-- Botón crear cuenta -->
+
+                <button type="submit" [disabled]="enviandoFormulario" class="flex w-full items-center justify-center rounded-lg
+                 bg-green-600 px-5 py-3 font-semibold text-white
+                 transition hover:bg-green-700
+                 focus:outline-none focus:ring-4 focus:ring-green-200
+                 active:bg-green-800
+                 disabled:cursor-not-allowed disabled:bg-green-400 cursor-pointer">
+                    @if (enviandoFormulario) {
+                    <span class="mr-3 h-5 w-5 animate-spin rounded-full
+                     border-2 border-white border-t-transparent"></span>
+
+                    Registrando...
+                    } @else {
+                    Crear cuenta
+                    }
+                </button>
+
+                <!-- Separador -->
+
+                <div class="flex items-center gap-4 py-1">
+                    <div class="h-px flex-1 bg-slate-200"></div>
+
+                    <span class="text-sm text-slate-400">
+                        o
+                    </span>
+
+                    <div class="h-px flex-1 bg-slate-200"></div>
+                </div>
+
+                <!-- Volver al login -->
+
+                <div class="text-center">
+                    <p class="text-sm text-slate-600">
+                        ¿Ya tienes una cuenta?
+                    </p>
+
+                    <a routerLink="/login" class="mt-3 inline-flex w-full items-center
+                   justify-center rounded-lg border
+                   border-green-600 px-5 py-3 font-semibold
+                   text-green-600 transition
+                   hover:bg-green-50 hover:text-green-700
+                   focus:outline-none focus:ring-4
+                   focus:ring-green-100 cursor-pointer">
+                        Iniciar sesión
+                    </a>
+                </div>
+
+            </form>
+
+
+
+        </div>
+    </section>
+</main>

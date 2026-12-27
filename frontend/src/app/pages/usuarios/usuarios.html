@@ -1,0 +1,476 @@
+<!-- Pagina de gestion de usuarios registrados. -->
+<div class="px-4 py-7 sm:px-6 lg:px-8">
+
+  <!-- Encabezado de la seccion y accion para abrir el modal. -->
+  <section class="relative overflow-hidden rounded-3xl
+           bg-gradient-to-br from-slate-950
+           via-slate-900 to-emerald-950
+           px-6 py-8 text-white shadow-xl
+           shadow-slate-900/10 sm:px-8 lg:px-10">
+
+    <div class="absolute -right-24 -top-24 h-72 w-72
+             rounded-full bg-emerald-500/20 blur-3xl"></div>
+
+    <div class="relative z-10 flex flex-col gap-6
+             sm:flex-row sm:items-center sm:justify-between">
+
+      <div>
+        <div class="mb-4 inline-flex items-center gap-2
+                 rounded-full border border-white/10
+                 bg-white/10 px-3 py-1.5 text-xs
+                 font-medium text-emerald-100">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Comunidad bibliotecaria
+        </div>
+
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">
+          Gestion de usuarios
+        </h1>
+
+        <p class="mt-3 max-w-2xl text-sm leading-6
+                 text-slate-300 sm:text-base">
+          Consulta y registra usuarios autorizados para acceder
+          a los servicios de la biblioteca universitaria.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="abrirModalNuevoUsuario()"
+        class="inline-flex w-fit items-center justify-center
+               gap-2 rounded-xl bg-emerald-500 px-5 py-3
+               text-sm font-semibold text-white shadow-lg
+               shadow-emerald-950/30 transition
+               hover:-translate-y-0.5 hover:bg-emerald-400">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+        </svg>
+        Nuevo usuario
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Buscador local de usuarios. -->
+  <section class="mt-7 rounded-2xl border border-slate-200
+           bg-white p-5 shadow-sm">
+
+    <div class="flex flex-col gap-4
+             md:flex-row md:items-center md:justify-between">
+
+      <div class="relative w-full md:max-w-xl">
+        <svg class="pointer-events-none absolute left-4 top-1/2
+                 h-4 w-4 -translate-y-1/2 text-slate-400"
+             viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+        </svg>
+
+        <input
+          type="search"
+          [(ngModel)]="textoBusqueda"
+          (input)="buscarUsuarios()"
+          placeholder="Buscar por cedula, nombre, correo o telefono..."
+          class="w-full rounded-xl border border-slate-200
+                 bg-slate-50 py-3 pl-11 pr-4 text-sm
+                 text-slate-700 outline-none transition
+                 placeholder:text-slate-400
+                 focus:border-emerald-500 focus:bg-white
+                 focus:ring-4 focus:ring-emerald-500/10" />
+      </div>
+
+      <div class="text-sm text-slate-500">
+        {{ usuariosFiltrados.length }}
+        usuario(s) encontrado(s)
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Estado de carga mientras se consulta el microservicio de usuarios. -->
+  @if (cargando) {
+    <section class="mt-7 rounded-2xl border border-slate-200
+             bg-white px-6 py-14 text-center shadow-sm">
+      <div class="mx-auto h-9 w-9 animate-spin rounded-full
+               border-4 border-slate-200
+               border-t-emerald-500"></div>
+
+      <p class="mt-4 text-sm text-slate-500">
+        Cargando usuarios...
+      </p>
+    </section>
+  }
+
+  <!-- Mensaje de error si falla la consulta de usuarios. -->
+  @if (mensajeError) {
+    <div class="mt-7 rounded-2xl border border-red-200
+             bg-red-50 px-5 py-4 text-sm text-red-700">
+      {{ mensajeError }}
+    </div>
+  }
+
+  <!-- Tabla visible cuando no hay carga ni error. -->
+  @if (!cargando && !mensajeError) {
+    <section class="mt-7 overflow-hidden rounded-2xl
+             border border-slate-200 bg-white shadow-sm">
+
+      <div class="flex items-center justify-between
+               border-b border-slate-200 px-6 py-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">
+            Usuarios registrados
+          </h2>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Listado de usuarios existentes en el sistema.
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full">
+          <thead class="bg-slate-50/80">
+            <tr>
+              <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+                Cedula
+              </th>
+
+              <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+                Usuario
+              </th>
+
+              <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+                Contacto
+              </th>
+
+              <th class="px-6 py-4 text-left text-[11px]
+                       font-semibold uppercase tracking-wider
+                       text-slate-500">
+                Registro
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-100">
+            @for (
+              usuario of usuariosFiltrados;
+              track usuario.id_usuario_cedula
+            ) {
+              <!-- Fila por cada usuario filtrado. -->
+              <tr class="transition hover:bg-slate-50">
+                <td class="whitespace-nowrap px-6 py-4
+                         text-sm font-semibold text-slate-700">
+                  {{ usuario.id_usuario_cedula }}
+                </td>
+
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 shrink-0
+                             items-center justify-center rounded-full
+                             bg-emerald-100 text-sm font-bold
+                             text-emerald-700">
+                      {{ obtenerIniciales(usuario) }}
+                    </div>
+
+                    <div>
+                      <p class="text-sm font-semibold text-slate-900">
+                        {{ obtenerNombreCompleto(usuario) }}
+                      </p>
+
+                      <p class="mt-1 text-xs text-slate-500">
+                        Usuario de biblioteca
+                      </p>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="px-6 py-4">
+                  <p class="text-sm font-medium text-slate-700">
+                    {{ usuario.correo }}
+                  </p>
+
+                  <p class="mt-1 text-xs text-slate-500">
+                    {{ usuario.telefono }}
+                  </p>
+                </td>
+
+                <td class="whitespace-nowrap px-6 py-4
+                         text-sm text-slate-600">
+                  {{ formatearFecha(usuario.fechaRegistro) }}
+                </td>
+              </tr>
+            }
+
+            <!-- Estado vacio para busquedas sin coincidencias. -->
+            @if (usuariosFiltrados.length === 0) {
+              <tr>
+                <td colspan="4" class="px-6 py-14 text-center">
+                  <p class="text-sm font-semibold text-slate-700">
+                    No se encontraron usuarios
+                  </p>
+
+                  <p class="mt-1 text-sm text-slate-500">
+                    Prueba escribiendo otra cedula, nombre o correo.
+                  </p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <!-- Modal para registrar nuevos usuarios desde el dashboard. -->
+  @if (modalNuevoUsuarioAbierto) {
+    <div class="fixed inset-0 z-[100] flex items-center
+           justify-center bg-slate-950/60 px-4 py-8
+           backdrop-blur-sm">
+
+      <button
+        type="button"
+        aria-label="Cerrar formulario"
+        (click)="cerrarModalNuevoUsuario()"
+        class="absolute inset-0 cursor-default">
+      </button>
+
+      <section class="relative z-10 max-h-full w-full max-w-3xl
+             overflow-y-auto rounded-3xl bg-white shadow-2xl">
+
+        <header class="flex items-start justify-between
+               border-b border-slate-200 px-6 py-5 sm:px-8">
+          <div>
+            <p class="text-sm font-semibold text-emerald-600">
+              Comunidad bibliotecaria
+            </p>
+
+            <h2 class="mt-1 text-2xl font-bold text-slate-900">
+              Registrar nuevo usuario
+            </h2>
+
+            <p class="mt-2 text-sm text-slate-500">
+              Completa la informacion de acceso del usuario.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            (click)="cerrarModalNuevoUsuario()"
+            [disabled]="guardandoUsuario"
+            class="rounded-xl border border-slate-200
+                 p-2 text-slate-500 transition
+                 hover:bg-slate-100
+                 disabled:cursor-not-allowed
+                 disabled:opacity-50">
+            <svg class="h-5 w-5" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <form
+          #formularioUsuario="ngForm"
+          (ngSubmit)="registrarUsuario()"
+          class="px-6 py-6 sm:px-8">
+
+          <!-- Campos enlazados al modelo nuevoUsuario con ngModel. -->
+          <div class="grid gap-5 md:grid-cols-2">
+            <div>
+              <label for="cedula"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Cedula
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="cedula"
+                name="id_usuario_cedula"
+                type="number"
+                min="1"
+                required
+                [(ngModel)]="nuevoUsuario.id_usuario_cedula"
+                placeholder="Ejemplo: 1350615454"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+
+            <div>
+              <label for="telefono"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Telefono
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="telefono"
+                name="telefono"
+                type="text"
+                required
+                maxlength="15"
+                [(ngModel)]="nuevoUsuario.telefono"
+                placeholder="Ejemplo: 0999999999"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+
+            <div>
+              <label for="nombre"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Nombre
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                maxlength="100"
+                [(ngModel)]="nuevoUsuario.nombre"
+                placeholder="Nombre del usuario"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+
+            <div>
+              <label for="apellido"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Apellido
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="apellido"
+                name="apellido"
+                type="text"
+                required
+                maxlength="100"
+                [(ngModel)]="nuevoUsuario.apellido"
+                placeholder="Apellido del usuario"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="correo"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Correo
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                required
+                maxlength="150"
+                [(ngModel)]="nuevoUsuario.correo"
+                placeholder="usuario@correo.com"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="password"
+                     class="mb-2 block text-sm font-semibold text-slate-700">
+                Contrasena
+                <span class="text-red-500">*</span>
+              </label>
+
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                minlength="6"
+                maxlength="50"
+                [(ngModel)]="nuevoUsuario.password"
+                placeholder="Minimo 6 caracteres"
+                class="w-full rounded-xl border border-slate-200
+                     bg-slate-50 px-4 py-3 text-sm
+                     text-slate-700 outline-none transition
+                     placeholder:text-slate-400
+                     focus:border-emerald-500 focus:bg-white
+                     focus:ring-4 focus:ring-emerald-500/10" />
+            </div>
+          </div>
+
+          <!-- Error de validacion local o respuesta del backend. -->
+          @if (mensajeFormulario) {
+            <div class="mt-5 rounded-xl border border-red-200
+                   bg-red-50 px-4 py-3 text-sm text-red-700">
+              {{ mensajeFormulario }}
+            </div>
+          }
+
+          <!-- Acciones del formulario: cancelar o enviar. -->
+          <div class="mt-7 flex flex-col-reverse gap-3
+                 border-t border-slate-200 pt-5
+                 sm:flex-row sm:justify-end">
+
+            <button
+              type="button"
+              (click)="cerrarModalNuevoUsuario()"
+              [disabled]="guardandoUsuario"
+              class="rounded-xl border border-slate-200
+                   px-5 py-3 text-sm font-semibold
+                   text-slate-600 transition
+                   hover:bg-slate-100
+                   disabled:cursor-not-allowed
+                   disabled:opacity-50">
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              [disabled]="formularioUsuario.invalid || guardandoUsuario"
+              class="inline-flex items-center justify-center
+                   gap-2 rounded-xl bg-emerald-500
+                   px-5 py-3 text-sm font-semibold
+                   text-white transition hover:bg-emerald-600
+                   disabled:cursor-not-allowed
+                   disabled:bg-slate-300">
+              @if (guardandoUsuario) {
+                <span class="h-4 w-4 animate-spin rounded-full
+                       border-2 border-white/40
+                       border-t-white"></span>
+                Registrando...
+              } @else {
+                Registrar usuario
+              }
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+</div>
